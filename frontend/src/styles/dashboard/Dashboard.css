@@ -1,0 +1,279 @@
+
+/* =================================
+   SkillOra - Fixed Sidebar Design
+================================= */
+
+.dashboard-sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  padding: 30px 18px 20px;
+
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+
+  overflow: hidden;
+}
+
+/* Logo */
+
+.dashboard-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  margin-bottom: 35px;
+
+  flex-shrink: 0;
+
+  color: var(--text-primary);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.dashboard-logo-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+  background: var(--primary);
+  color: white;
+
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo-dot {
+  color: var(--primary);
+}
+
+/* Section label */
+
+.sidebar-section-label {
+  flex-shrink: 0;
+
+  padding: 0 13px;
+  margin-bottom: 14px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* Navigation - independently scrollable */
+
+.dashboard-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding-right: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-secondary) transparent;
+}
+
+/* Navigation scrollbar */
+
+.dashboard-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.dashboard-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard-nav::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 10px;
+}
+
+/* Navigation links */
+
+.dashboard-nav-link {
+  width: 100%;
+  min-height: 48px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 0 14px;
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dashboard-nav-link:hover {
+  background: var(--bg-main);
+  color: var(--primary);
+}
+
+.dashboard-nav-link.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 5px 14px rgba(98, 88, 217, 0.2);
+}
+
+.nav-icon {
+  width: 22px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-label {
+  white-space: nowrap;
+}
+
+/* Sidebar bottom - always visible */
+
+.dashboard-sidebar-bottom {
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 12px;
+
+  background: var(--bg-sidebar);
+  border-top: 1px solid var(--border-color);
+}
+
+/* Logout */
+
+.sidebar-logout {
+  margin-bottom: 8px;
+  color: #F87171;
+}
+
+.sidebar-logout:hover {
+  background: rgba(248, 113, 113, 0.10);
+  color: #EF4444;
+}
+
+/* User profile */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 12px 10px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.sidebar-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: var(--accent-purple);
+  color: #39316f;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sidebar-user-copy {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar-user-copy strong {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-user-copy small {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Responsive sidebar */
+
+@media (max-width: 768px) {
+  .dashboard-sidebar {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+
+    position: relative;
+
+    padding: 15px;
+    overflow: visible;
+  }
+
+  .dashboard-logo {
+    margin-bottom: 20px;
+  }
+
+  .dashboard-nav {
+    flex: initial;
+    min-height: auto;
+
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    overflow: visible;
+  }
+
+  .dashboard-nav-link {
+    width: auto;
+  }
+
+  .dashboard-sidebar-bottom {
+    margin-top: 15px;
+  }
+
+  .sidebar-user {
+    display: none;
+  }
+}

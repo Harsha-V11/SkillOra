@@ -1,0 +1,665 @@
+
+/* ==========================================
+   SKILLORA — PROFILE PAGE
+========================================== */
+
+.profile-page {
+  --profile-accent: #7557e8;
+  --profile-accent-light: #f0ebff;
+  --profile-text: #252238;
+  --profile-muted: #88869b;
+  --profile-border: #eeedf3;
+  --profile-card: #ffffff;
+
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px 34px 55px;
+  color: var(--profile-text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Page messages */
+
+.profile-message {
+  padding: 13px 17px;
+  margin: 0 0 20px;
+  border: 1px solid #ccebd8;
+  border-radius: 12px;
+  background: #effaf3;
+  color: #267849;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.profile-back-button {
+  display: inline-flex;
+  margin-bottom: 20px;
+  color: var(--profile-accent);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.profile-back-button:hover {
+  text-decoration: underline;
+}
+
+/* Profile header */
+
+.profile-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-height: 185px;
+  padding: 30px;
+  margin-bottom: 25px;
+  overflow: hidden;
+  border: 1px solid var(--profile-border);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 92% 5%, rgba(150, 123, 255, 0.15), transparent 28%),
+    linear-gradient(115deg, #ffffff 0%, #f8f6ff 100%);
+  box-shadow: 0 8px 28px rgba(39, 30, 80, 0.045);
+}
+
+.profile-avatar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #9479f4, #6245cf);
+  color: #ffffff;
+  font-size: 35px;
+  font-weight: 750;
+  box-shadow: 0 8px 22px rgba(117, 87, 232, 0.18);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-header-info {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-header-info h1 {
+  margin: 0 0 7px;
+  color: var(--profile-text);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+}
+
+.profile-header-info p {
+  margin: 5px 0;
+  color: var(--profile-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.profile-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  margin: 8px 0;
+  border-radius: 30px;
+  background: #eaf8ef;
+  color: #23824b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.profile-availability::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #36b76c;
+}
+
+/* Shared profile cards */
+
+.profile-section {
+  padding: 25px 27px;
+  margin-bottom: 19px;
+  border: 1px solid var(--profile-border);
+  border-radius: 18px;
+  background: var(--profile-card);
+  box-shadow: 0 5px 20px rgba(39, 30, 80, 0.035);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.profile-section:hover {
+  border-color: rgba(117, 87, 232, 0.19);
+  box-shadow: 0 9px 25px rgba(39, 30, 80, 0.055);
+}
+
+.profile-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: var(--profile-text);
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.profile-section h2::before {
+  content: "";
+  width: 4px;
+  height: 19px;
+  border-radius: 5px;
+  background: var(--profile-accent);
+}
+
+.profile-section > p {
+  margin: 0;
+  color: var(--profile-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.profile-section > p + p {
+  margin-top: 10px;
+}
+
+.profile-section strong {
+  color: var(--profile-text);
+  font-weight: 650;
+}
+
+.profile-section h3 {
+  margin: 0 0 7px;
+  color: var(--profile-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Skills */
+
+.profile-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.profile-skills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid #e6e0fa;
+  border-radius: 10px;
+  background: #f6f3ff;
+  color: #6749d1;
+  font-size: 12px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.profile-skills span:hover {
+  transform: translateY(-2px);
+  border-color: var(--profile-accent);
+  background: var(--profile-accent-light);
+}
+
+/* Availability */
+
+.profile-section:has(strong) {
+  line-height: 1.7;
+}
+
+/* Activity */
+
+.profile-activity {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.profile-activity > div {
+  padding: 22px 16px;
+  border: 1px solid var(--profile-border);
+  border-radius: 15px;
+  background: #faf9fd;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.profile-activity > div:hover {
+  transform: translateY(-3px);
+}
+
+.profile-activity h3 {
+  margin: 0 0 8px;
+  color: var(--profile-accent);
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.profile-activity p {
+  margin: 0;
+  color: var(--profile-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* Certification link */
+
+.profile-section a:not(.profile-back-button) {
+  display: inline-flex;
+  margin-top: 10px;
+  color: var(--profile-accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.profile-section a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons */
+
+.profile-edit-button,
+.profile-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-edit-button {
+  position: relative;
+  z-index: 1;
+  background: var(--profile-accent);
+  color: #ffffff;
+  box-shadow: 0 5px 13px rgba(117, 87, 232, 0.19);
+}
+
+.profile-edit-button:hover {
+  transform: translateY(-2px);
+  background: #6343d1;
+  box-shadow: 0 8px 18px rgba(117, 87, 232, 0.25);
+}
+
+.profile-cancel-button {
+  border-color: var(--profile-border);
+  background: var(--profile-card);
+  color: var(--profile-muted);
+}
+
+.profile-cancel-button:hover {
+  border-color: #c9c3d8;
+  color: var(--profile-text);
+}
+
+.profile-edit-button:disabled,
+.profile-cancel-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Edit form */
+
+.profile-form-group {
+  margin-bottom: 24px;
+}
+
+.profile-form-group > label:not(.skill-checkbox):not(.profile-checkbox-label) {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--profile-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profile-form-group > h3 {
+  margin: 0 0 7px;
+  color: var(--profile-text);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.profile-form-group > p {
+  margin: 0 0 14px;
+  color: var(--profile-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.profile-form-group input:not([type="checkbox"]),
+.profile-form-group textarea {
+  display: block;
+  width: 100%;
+  min-height: 45px;
+  padding: 12px 14px;
+  border: 1px solid var(--profile-border);
+  border-radius: 10px;
+  outline: none;
+  background: #faf9fc;
+  color: var(--profile-text);
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-form-group textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.profile-form-group input:focus,
+.profile-form-group textarea:focus {
+  border-color: var(--profile-accent);
+  box-shadow: 0 0 0 3px rgba(117, 87, 232, 0.1);
+}
+
+.profile-form-group input[readonly] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Skill search */
+
+.skill-search-input {
+  margin-bottom: 19px;
+}
+
+/* Skill categories */
+
+.skill-category {
+  margin-bottom: 20px;
+}
+
+.skill-category h4 {
+  margin: 0 0 12px;
+  color: var(--profile-muted);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* Skill selection */
+
+.skill-selection-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 8px 13px;
+  border: 1px solid var(--profile-border);
+  border-radius: 10px;
+  background: var(--profile-card);
+  color: var(--profile-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--profile-accent);
+  color: var(--profile-accent);
+}
+
+.skill-chip.selected {
+  border-color: #d7ccff;
+  background: var(--profile-accent-light);
+  color: #6749d1;
+}
+
+.skill-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  background: rgba(117, 87, 232, 0.1);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Availability checkboxes */
+
+.skill-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid var(--profile-border);
+  border-radius: 10px;
+  background: var(--profile-card);
+  color: var(--profile-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skill-checkbox:has(input:checked) {
+  border-color: #d7ccff;
+  background: var(--profile-accent-light);
+  color: #6749d1;
+}
+
+.skill-checkbox input,
+.profile-checkbox-label input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--profile-accent);
+}
+
+/* Teaching toggle */
+
+.profile-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--profile-text);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* Form actions */
+
+.profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--profile-border);
+}
+
+/* Edit form section headings */
+
+.profile-page form > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 34px 0 23px;
+  padding-top: 25px;
+  border-top: 1px solid var(--profile-border);
+  color: var(--profile-text);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.profile-page form > h2::before {
+  content: "";
+  width: 4px;
+  height: 20px;
+  border-radius: 5px;
+  background: var(--profile-accent);
+}
+
+/* Dark mode */
+
+[data-theme="dark"] .profile-page {
+  --profile-text: #f0eef8;
+  --profile-muted: #a4a0b5;
+  --profile-border: #302d40;
+  --profile-card: #211f2d;
+  --profile-accent-light: #332b4d;
+}
+
+[data-theme="dark"] .profile-header {
+  background:
+    radial-gradient(circle at 92% 5%, rgba(150, 123, 255, 0.15), transparent 28%),
+    linear-gradient(115deg, #211f2d, #29243a);
+}
+
+[data-theme="dark"] .profile-avatar {
+  border-color: #302b40;
+}
+
+[data-theme="dark"] .profile-activity > div,
+[data-theme="dark"] .profile-form-group input:not([type="checkbox"]),
+[data-theme="dark"] .profile-form-group textarea {
+  background: #292635;
+}
+
+[data-theme="dark"] .profile-skills span,
+[data-theme="dark"] .skill-chip.selected {
+  border-color: #494064;
+  background: #332b4d;
+  color: #c5b5ff;
+}
+
+[data-theme="dark"] .skill-chip {
+  background: #292635;
+  border-color: var(--profile-border);
+  color: var(--profile-muted);
+}
+
+[data-theme="dark"] .skill-checkbox {
+  background: #292635;
+  border-color: var(--profile-border);
+  color: var(--profile-text);
+}
+
+[data-theme="dark"] .skill-checkbox:has(input:checked) {
+  background: #332b4d;
+  color: #c5b5ff;
+}
+
+[data-theme="dark"] .profile-message {
+  border-color: #315b42;
+  background: #203c30;
+  color: #8cdeb0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .profile-page {
+    padding: 25px 22px 45px;
+  }
+
+  .profile-header {
+    padding: 27px;
+  }
+}
+
+@media (max-width: 650px) {
+  .profile-page {
+    padding: 20px 15px 35px;
+  }
+
+  .profile-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 17px;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .profile-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    font-size: 29px;
+  }
+
+  .profile-header-info {
+    flex-basis: calc(100% - 100px);
+  }
+
+  .profile-header-info h1 {
+    font-size: 22px;
+  }
+
+  .profile-header > .profile-edit-button {
+    width: 100%;
+  }
+
+  .profile-section {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .profile-activity {
+    gap: 9px;
+  }
+
+  .profile-activity > div {
+    padding: 17px 8px;
+  }
+
+  .profile-activity h3 {
+    font-size: 24px;
+  }
+
+  .profile-activity p {
+    font-size: 10px;
+  }
+
+  .profile-form-actions {
+    flex-direction: column;
+  }
+
+  .profile-form-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .profile-activity {
+    grid-template-columns: 1fr;
+  }
+}

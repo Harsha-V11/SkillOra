@@ -1,0 +1,205 @@
+/* =========================================
+   SKILLORA DARK THEME
+========================================= */
+
+[data-theme="dark"] {
+  --bg-main: #171725;
+  --bg-card: #222234;
+  --bg-sidebar: #1d1d2d;
+  --text-primary: #f1f0fa;
+  --text-secondary: #aaa9bf;
+  --border-color: #35354a;
+
+  --primary: #8b80ff;
+  --primary-hover: #7569ed;
+
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Main layout */
+
+[data-theme="dark"].dashboard-layout,
+[data-theme="dark"].skillora-dashboard {
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .dashboard-main {
+  background: var(--bg-main);
+}
+
+/* Sidebar */
+
+[data-theme="dark"] .dashboard-sidebar {
+  background: var(--bg-sidebar);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .dashboard-nav-link {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .dashboard-nav-link.active {
+  background: var(--primary);
+  color: white;
+}
+
+/* Header */
+
+[data-theme="dark"] .new-dashboard-search,
+[data-theme="dark"] .theme-toggle-button,
+[data-theme="dark"] .new-notification-button {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .new-dashboard-search input {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .new-profile-button {
+  color: var(--text-primary);
+}
+
+/* Welcome banner */
+
+[data-theme="dark"] .dashboard-hero {
+  background: linear-gradient(
+    110deg,
+    #29264b 0%,
+    #302c55 58%,
+    #252d4b 100%
+  );
+  border-color: #46416f;
+  color: white;
+}
+
+[data-theme="dark"] .hero-content h1 {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .hero-content p {
+  color: #c0bfd6;
+}
+
+[data-theme="dark"] .hero-illustration-circle {
+  background: #484274;
+}
+
+[data-theme="dark"] .hero-floating-card {
+  background: #373451;
+  color: #b9b0ff;
+}
+
+/* Dashboard panels */
+
+[data-theme="dark"] .new-dashboard-panel {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+[data-theme="dark"] .new-panel-heading h2,
+[data-theme="dark"] .member-card h3,
+[data-theme="dark"] .activity-copy p,
+[data-theme="dark"] .incoming-request-info strong,
+[data-theme="dark"] .new-session-info h3,
+[data-theme="dark"] .my-skill-item {
+  color: var(--text-primary);
+}
+
+/* Member cards */
+
+[data-theme="dark"] .member-card {
+  background: #29293d;
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .member-skill-tags span {
+  background: #383352;
+  color: #c0b8ff;
+}
+
+/* Activity */
+
+[data-theme="dark"] .new-activity-item,
+[data-theme="dark"] .incoming-request-row,
+[data-theme="dark"] .new-session-card {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .activity-purple {
+  background: #383052;
+  color: #c0b2ff;
+}
+
+[data-theme="dark"] .activity-blue {
+  background: #293b55;
+  color: #9bc5ff;
+}
+
+/* Sessions */
+
+[data-theme="dark"] .session-date-box {
+  background: #383352;
+  color: #c0b8ff;
+}
+
+[data-theme="dark"] .upcoming-status {
+  background: #254737;
+  color: #8ee0ad;
+}
+
+/* Learning and teaching */
+
+[data-theme="dark"] .skill-tabs {
+  background: #191929;
+}
+
+[data-theme="dark"] .skill-tabs button.active {
+  background: #393451;
+  color: #c0b8ff;
+}
+
+[data-theme="dark"] .my-skill-item {
+  border-color: var(--border-color);
+  background: #29293d;
+}
+
+[data-theme="dark"] .community-mini-stats > div {
+  background: #191929;
+}
+
+/* Statistics cards */
+
+[data-theme="dark"] .stat-blue {
+  background: #263650;
+  border-color: #344967;
+  color: #a8caff;
+}
+
+[data-theme="dark"] .stat-purple {
+  background: #342c4e;
+  border-color: #483c69;
+  color: #c5b5ff;
+}
+
+[data-theme="dark"] .stat-green {
+  background: #244234;
+  border-color: #315844;
+  color: #9be0b8;
+}
+
+[data-theme="dark"] .stat-orange {
+  background: #493626;
+  border-color: #61462e;
+  color: #ffd09c;
+}
+
+/* Empty states */
+
+[data-theme="dark"] .empty-dashboard-message,
+[data-theme="dark"] .empty-sessions {
+  color: var(--text-secondary);
+}

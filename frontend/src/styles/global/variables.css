@@ -1,0 +1,27 @@
+
+:root {
+  /* Brand colours */
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --secondary: #22d3ee;
+
+  /* Light theme */
+  --bg-main: #f5f6fa;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --text-primary: #202033;
+  --text-secondary: #77788b;
+  --border-color: #e9eaf0;
+
+  /* Accent colours */
+  --accent-green: #b8edc5;
+  --accent-purple: #c7c1ff;
+  --accent-blue: #c2ddff;
+  --accent-orange: #ffe0b8;
+
+  /* Common styling */
+  --card-radius: 18px;
+  --button-radius: 12px;
+  --card-shadow: 0 4px 20px rgba(30, 35, 90, 0.04);
+  --sidebar-width: 250px;
+}

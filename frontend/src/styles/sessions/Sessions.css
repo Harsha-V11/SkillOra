@@ -1,0 +1,447 @@
+
+/* =========================================
+   SKILLORA — PREMIUM SESSIONS PAGE
+========================================= */
+
+.sessions-page {
+  --session-accent: #7557e8;
+  --session-accent-soft: #f0ebff;
+  --session-text: #242238;
+  --session-muted: #89879b;
+  --session-border: #eeedf3;
+  --session-surface: #ffffff;
+
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px 34px 55px;
+  color: var(--session-text);
+  font-family: inherit;
+}
+
+/* Heading */
+
+.sessions-heading {
+  margin-bottom: 30px;
+}
+
+.sessions-heading h1 {
+  font-size: clamp(27px, 3vw, 35px);
+  font-weight: 750;
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+  margin: 0 0 9px;
+  color: var(--session-text);
+}
+
+.sessions-heading p {
+  color: var(--session-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Statistics */
+
+.session-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.session-stat-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 132px;
+  padding: 23px 22px;
+  border: 1px solid var(--session-border);
+  border-radius: 19px;
+  background: var(--session-surface);
+  box-shadow: 0 5px 20px rgba(39, 30, 80, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.session-stat-card::after {
+  content: "";
+  position: absolute;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  right: -35px;
+  bottom: -45px;
+  background: var(--session-accent-soft);
+  opacity: 0.8;
+}
+
+.session-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(39, 30, 80, 0.08);
+}
+
+.session-stat-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.session-stat-card p {
+  margin: 0 0 13px;
+  color: var(--session-muted);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.session-stat-card h2 {
+  margin: 0;
+  font-size: 31px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  color: var(--session-text);
+}
+
+/* Tabs */
+
+.session-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 25px;
+  border: 1px solid var(--session-border);
+  border-radius: 13px;
+  background: var(--session-surface);
+}
+
+.session-tabs button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 19px;
+  background: transparent;
+  color: var(--session-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.session-tabs button:hover {
+  color: var(--session-accent);
+  background: var(--session-accent-soft);
+}
+
+.session-tabs button.active,
+.session-tabs button[aria-selected="true"] {
+  color: #ffffff;
+  background: var(--session-accent);
+  box-shadow: 0 4px 12px rgba(117, 87, 232, 0.22);
+}
+
+/* Session list */
+
+.session-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Session card */
+
+.session-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--session-border);
+  border-radius: 20px;
+  background: var(--session-surface);
+  box-shadow: 0 5px 22px rgba(39, 30, 80, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.session-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(117, 87, 232, 0.25);
+  box-shadow: 0 14px 32px rgba(39, 30, 80, 0.09);
+}
+
+/* Card header */
+
+.session-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 23px;
+}
+
+.session-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 51px;
+  height: 51px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #eee8ff, #ded4ff);
+  color: #6745d7;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.session-user-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.session-user-info h3 {
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: var(--session-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-user-info p {
+  overflow: hidden;
+  margin: 0;
+  color: var(--session-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Status */
+
+.session-status {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: #e9f8ef;
+  color: #21834c;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.35px;
+  text-transform: capitalize;
+}
+
+/* Session details */
+
+.session-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--session-border);
+  border-bottom: 1px solid var(--session-border);
+}
+
+.session-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.session-details small {
+  color: var(--session-muted);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.session-details strong {
+  overflow: hidden;
+  color: var(--session-text);
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Card footer */
+
+.session-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 19px;
+}
+
+.session-card-footer span {
+  color: var(--session-muted);
+  font-size: 11px;
+}
+
+.session-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 0 17px;
+  border: 1px solid var(--session-accent);
+  border-radius: 10px;
+  background: var(--session-accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.session-action-button:hover {
+  transform: translateY(-2px);
+  background: #6343d1;
+  box-shadow: 0 6px 15px rgba(117, 87, 232, 0.22);
+}
+
+/* Empty state */
+
+.session-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 35px;
+  border: 1px dashed #dcd7eb;
+  border-radius: 20px;
+  background: var(--session-surface);
+  text-align: center;
+}
+
+.session-empty h3 {
+  margin: 0 0 9px;
+  color: var(--session-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.session-empty p {
+  max-width: 350px;
+  margin: 0;
+  color: var(--session-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Dark theme */
+
+[data-theme="dark"] .sessions-page {
+  --session-text: #f0eef8;
+  --session-muted: #a4a0b5;
+  --session-border: #302d40;
+  --session-surface: #211f2d;
+  --session-accent-soft: #332b4d;
+}
+
+[data-theme="dark"] .session-stat-card,
+[data-theme="dark"] .session-card,
+[data-theme="dark"] .session-tabs,
+[data-theme="dark"] .session-empty {
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .session-avatar {
+  background: #393052;
+  color: #c5b5ff;
+}
+
+[data-theme="dark"] .session-status {
+  background: #203c30;
+  color: #81dba6;
+}
+
+[data-theme="dark"] .session-empty {
+  border-color: #48415e;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .session-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .session-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .sessions-page {
+    padding: 22px 16px 40px;
+  }
+
+  .sessions-heading {
+    margin-bottom: 23px;
+  }
+
+  .session-stats {
+    gap: 11px;
+    margin-bottom: 25px;
+  }
+
+  .session-stat-card {
+    min-height: 112px;
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .session-stat-card h2 {
+    font-size: 26px;
+  }
+
+  .session-tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .session-tabs button {
+    flex: 1;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  .session-card {
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .session-card-header {
+    gap: 10px;
+  }
+
+  .session-status {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 380px) {
+  .session-details {
+    grid-template-columns: 1fr;
+  }
+
+  .session-card-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .session-action-button {
+    width: 100%;
+  }
+}

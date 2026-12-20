@@ -1,0 +1,18 @@
+const router = require("express").Router();
+const { protect } = require("../middleware/authMiddleware");
+const { removeCommunityMember, changeCommunityRole, listMyCommunities, createGroup, listGroups, addGroupMember, removeGroupMember, changeGroupRole, createCommunity, listCommunities, joinCommunity, listJoinRequests, respondJoinRequest } = require("../controllers/communityController");
+router.use(protect);
+router.get("/groups", listGroups);
+router.get("/communities/mine", listMyCommunities);
+router.post("/groups", createGroup);
+router.post("/groups/:conversationId/members/:userId", addGroupMember);
+router.delete("/groups/:conversationId/members/:userId", removeGroupMember);
+router.patch("/groups/:conversationId/roles/:userId", changeGroupRole);
+router.get("/communities", listCommunities);
+router.post("/communities", createCommunity);
+router.post("/communities/:communityId/join", joinCommunity);
+router.delete("/communities/:communityId/members/:userId", removeCommunityMember);
+router.patch("/communities/:communityId/roles/:userId", changeCommunityRole);
+router.get("/communities/:communityId/join-requests", listJoinRequests);
+router.patch("/communities/:communityId/join-requests/:requestId", respondJoinRequest);
+module.exports = router;
